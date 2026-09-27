@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+    <title>Eazzy Parking System</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+        }
+
+        header {
+            background-color: #1f4e79;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #1f4e79;
+        }
+
+        .slots {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .slot {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .available {
+            background-color: green;
+        }
+
+        .occupied {
+            background-attachment: red;
+        }
+
+        form {
+            display: grid;
+            gap: 12px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        button {
+            background-color: #1f4e79;
+            color: white;
+            border: none;
+            border: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Eazzy Park</h1>
+        <p>Smart Parking Management System</p>
+
+        <p>
+            <a href="/" style="color:white; margin:10px;" >Home</a>
+            <a href="/history" style="color:white; margin:10px;">
+                Parking History
+            </a>
+        </p>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>Parking Slot Availability</h2>
+
+            <div class="slots">
+
+                {% for slot_number, status in slots%}
+
+                   {%if status.lower() == "occupied" %}
+                       <div class="slot occupied">
+                               🔴 {{ slot_number }}<br>
+                               OCCUPIED             
+                       </div>
+
+                    {% else %}
+                       <div class="slot available">
+                              🟢 {{ slot_number }}<br>
+                             AVAILABLE
+                       </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            <p>
+                🟢 Available &nbsp;&nbsp;&nbsp;
+                🔴 Occupied
+            </P>
+        </div>
+      
+        <div class="card">
+            <h2>Vehicle Entry</h2>
+
+            <form method="POST" action="/vehicle-entry">
+
+                <label>Vehicle Type</label>
+
+                <select name="vehicle_type" required>
+                    <option value="Car">Car</option>
+                    <option value="Motorcycle">Motorcycle</option>
+                    <option value="Van">Van</option>
+                    <option value="Truck">Truck</option>
+                </select>
+
+                <label>Plate Number</label>
+                <input type="text" name="plate_number"
+                placeholder="Enter plate number" required>
+
+                <label>Owner Name</label>
+                <input type="text" name="owner_name"
+                placeholder="Enter owner name" required>
+
+                <label>Phone Number</label>
+                <input type="text" name="phone_number"
+                placeholder="Enter phone number" required>
+
+                <label>Choose Parking Slot</label>
+
+                <select name="slot_number" required>
+                    <option value="A01">A01</option>
+                    <option valu="A02">A02</option>
+                    <option value="A03">A03</option>
+                    <option value="A04">A04</option>
+                    <option value="A05">A05</option>
+                    <option value="B01">B01</option>
+                    <option value="B02">B02</option>
+                    <option value="B03">B03</option>
+                    <option value="B04">B04</option>
+                    <option value="B05">B05</option>
+                    <option value="C01">C01</option>
+                    <option value="C01">C02</option>
+                    <option value="C03">C03</option>
+                    <option value="C04">C04</option>
+                    <option value="C05">C05</option>
+                    <option value="D01">D01</option>
+                    <option value="D02">D02</option>
+                    <option value="D03">D03</option>
+                    <option value="D04">D04</option>
+                    <option value="D05">D05</option>
+                </select>
+
+                <button type="submit">Park Vehicle</button>
+
+            </form>
+
+        </div>
+        <div class="card">
+            <h2>Vehicle Exit</h2>
+
+            <form method="POST" action="/vehicle-exit">
+                <label>Plate Number</label>
+                <input
+                   type="text"
+                   name="plate_number"
+                   placeholder="Enter vehicle plate number"
+                   required
+                >
+
+                <button type="submit">
+                    Process Exit
+                </button>
+            
+            </form>
+
+        </div>
+
+        <div class="card">
+            <h2>Parking Information</h2>
+            <p><strong>First 30 minutes:</strong>Free</p>
+            <p><strong>1 hour:</strong>Ksh 50</p>
+            <p><strong>Every additional 30 minutes:</strong>Ksh 50</p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
